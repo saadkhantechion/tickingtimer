@@ -19,3 +19,7 @@ For an existing web-hosting bucket configured to serve index.html, replace YOUR_
     aws s3 sync site/ s3://YOUR_BUCKET/
 
 Only the two files inside site/ are needed. For HTTPS you can serve the bucket through CloudFront with index.html as the default root object.
+
+## License
+
+Ticking Timer is licensed under the [Apache License 2.0](LICENSE).
