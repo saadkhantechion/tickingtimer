@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ticking Timer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(#91c6b6 1px,transparent 1.3px) 0 0/22px 22px,#bde9d9;color:#171a19;font: bold 16px Arial,sans-serif}
+main{width:min(660px,93vw);padding:clamp(14px,4vw,34px);border:3px solid;border-radius:30px;background:#fff9e9;box-shadow:7px 8px #171a19;margin:22px 0}
+header,h1,button,footer,.presets,.display{display:flex;align-items:center;justify-content:center}
+header{justify-content:space-between;margin-bottom:24px}
+h1{margin:0;gap:10px;font-size:clamp(22px,5vw,34px);letter-spacing:-.055em}
+h1 svg{width:1.55em;height:1.55em}
+button{cursor:pointer;font:inherit;color:inherit;gap:8px;background:#fffdf6;border:2px solid;border-radius:12px;box-shadow:0 3px #171a19;min-height:44px;touch-action:manipulation}
+button:hover{background:#ffdf96}
+button:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid #3074cf;outline-offset:2px}
+button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sound{padding:0 13px;border-radius:24px;font-size:14px}
+.display{position:relative;background:#e0ebc7;border:3px solid;border-radius:18px;padding:18px 3%;box-shadow:inset 0 5px #0002;justify-content:space-evenly}
+.unit{width:27%;text-align:center}
+.unit button{background:none;box-shadow:none;border:0;width:100%}
+.unit button:hover{background:#0001}
+.unit button:disabled{visibility:hidden}
+.unit span{display:block;font-size:clamp(10px,2vw,13px);letter-spacing:.15em;margin:5px 0 10px}
+input{width:100%;padding:0;border:none;background:transparent;color:inherit;font:bold min(18vw,125px)/1.08 'Courier New',monospace;letter-spacing:-.08em;text-indent:-.08em;text-align:center;border-radius:6px}
+.dot{width:2.1%;aspect-ratio:1;border-radius:50%;background:currentColor;transform:translateY(-50%);box-shadow:0 min(6vw,40px) currentColor}
+.presets,footer{gap:clamp(7px,2vw,14px);margin-top:22px}
+.presets button{flex:1;font-size:clamp(12px,2.6vw,16px);padding:0}
+.presets [aria-pressed=true]{background:#ffda70}
+.presets button:disabled{opacity:.55;cursor:default}
+footer button{height:62px;font-size:clamp(16px,3.6vw,21px);border-radius:15px;box-shadow:0 4px #171a19}
+#start{flex:2;background:#ff754e}
+#start:hover{background:#ff916b}
+#start:disabled{opacity:.55}
+#reset{flex:1}
+.urgent .display{background:#ffd3ad}
+.done .display{background:#ffb096}
+#status{position:absolute;bottom:15px;text-transform:uppercase;letter-spacing:.16em}
+@media(max-width:480px){#sound{padding:0;width:44px}#sound span{display:none}h1{gap:5px}.display{padding:10px 1%}footer button{height:52px}}
+</style>
+<main>
+<header><h1><svg viewBox="0 0 56 56" aria-hidden="true"><g stroke="#171a19" stroke-width="3" stroke-linecap="round"><path fill="none" d="M30 21Q33 5 42 11"/><path stroke="#f65e2f" d="M45 6l1-4m4 7 4-2m-4 7 3 3m-10-1-1 4m-3-14-3-3"/><path d="M22 18l2-5 13 5-2 6a18 18 0 1 1-13-6" fill="#171a19"/><path stroke="white" fill="none" d="M11 34q1-7 8-9"/></g><circle cx="45" cy="11" r="3" fill="#ff754e"/></svg>Ticking Timer</h1>
+<button id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves"/></svg><span></span></button></header>
+<div class="display"><div id="status" role="status"></div></div>
+<div class="presets"></div>
+<footer><button id="start"><svg viewBox="0 0 24 24"><path id="symbol" fill="currentColor"/></svg><span></span></button>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg>Reset</button></footer>
+</main>
+<script src="timer.js"></script>
+</html>

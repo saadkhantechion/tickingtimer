@@ -1,0 +1,30 @@
+# IntelliJ IDEA and other editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.aws/
+
+# Dependencies, generated output and logs
+node_modules/
+out/
+dist/
+build/
+coverage/
+.cache/
+*.log
+__pycache__/
+.venv/
