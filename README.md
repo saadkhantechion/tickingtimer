@@ -1,7 +1,5 @@
 # Ticking Timer
 
-[Open Ticking Timer](https://ticking-timer.s3.us-east-1.amazonaws.com/index.html)
-
 The countdown ticks faster and louder during the last ten seconds and ends with an explosion sound.
 
 ## Run locally
